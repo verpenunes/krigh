@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17211d">
+  <meta name="description" content="Krig og Historisk museum forteller om krig, mennesker og verdenshistorie gjennom tidene.">
+  <title>Krig og Historisk museum</title>
+  <style>
+    :root {
+      --ink: #17211d;
+      --paper: #f4f0e7;
+      --muted: #bdb8aa;
+      --olive: #899071;
+      --rust: #b9694d;
+      --line: rgba(244, 240, 231, .2);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--paper); background: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    header { position: absolute; inset: 0 0 auto; z-index: 2; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; font-weight: 700; letter-spacing: .04em; }
+    .mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(244,240,231,.58); border-radius: 50%; font-family: var(--serif); font-size: 18px; }
+    .brand span:last-child { max-width: 205px; line-height: 1.2; }
+    .links { display: flex; gap: clamp(18px, 3vw, 38px); align-items: center; }
+    .links a { text-decoration: none; color: #e5e0d5; font-size: 13px; }
+    .links a:hover { color: white; }
+    .hero { min-height: 740px; display: flex; align-items: end; padding: 180px 0 92px; overflow: hidden; position: relative; background: radial-gradient(ellipse at 75% 43%, rgba(173,132,85,.31), transparent 29%), linear-gradient(112deg, #1c2822 5%, #313b30 54%, #705c45 100%); }
+    .hero:before { content: ""; position: absolute; width: 58vw; height: 58vw; right: -7vw; top: 10%; border: 1px solid rgba(244,240,231,.12); border-radius: 50%; box-shadow: 0 0 0 48px rgba(244,240,231,.025), 0 0 0 96px rgba(244,240,231,.02); }
+    .hero:after { content: "1939 — 1945"; position: absolute; right: 10%; top: 38%; color: rgba(244,240,231,.23); font-family: var(--serif); font-size: clamp(24px, 4vw, 52px); letter-spacing: .1em; transform: rotate(-90deg); }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; color: #d2bd98; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 8.6vw, 112px); letter-spacing: -.045em; line-height: .94; margin: 24px 0; }
+    .hero p { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 25px); color: #e0ded3; max-width: 590px; line-height: 1.5; }
+    .button { display: inline-flex; align-items: center; gap: 20px; margin-top: 24px; padding: 15px 19px; color: var(--ink); background: var(--paper); text-decoration: none; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; transition: background .2s; }
+    .button:hover { background: #d9c9a9; }
+    .button b { font-size: 18px; font-weight: 400; }
+    .note { position: absolute; right: max(24px, calc((100vw - 1160px)/2)); bottom: 36px; color: #d5d0c4; font-size: 11px; letter-spacing: .08em; }
+    .intro { background: var(--paper); color: var(--ink); padding: 92px 0; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 9vw; align-items: start; }
+    .intro h2, .section-title { font: 400 clamp(38px, 5vw, 62px)/1.05 var(--serif); margin: 0; letter-spacing: -.035em; }
+    .intro-copy { max-width: 600px; font: 19px/1.7 var(--serif); color: #4f554a; }
+    .intro-copy p:first-child { margin-top: 0; }
+    .topics { padding: 100px 0 110px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 44px; }
+    .section-head p { color: var(--muted); max-width: 300px; line-height: 1.55; margin: 0; font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { min-height: 360px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); background: linear-gradient(155deg, rgba(137,144,113,.2), rgba(23,33,29,.05)); }
+    .card:nth-child(2) { background: linear-gradient(155deg, rgba(185,105,77,.25), rgba(23,33,29,.05)); }
+    .card:nth-child(3) { background: linear-gradient(155deg, rgba(177,157,118,.2), rgba(23,33,29,.05)); }
+    .card-num { color: #c8b996; font: 16px var(--serif); }
+    .card h3 { font: 400 32px/1.05 var(--serif); margin: 0 0 13px; }
+    .card p { max-width: 300px; color: #c9c8bd; line-height: 1.6; font-size: 14px; margin: 0; }
+    .timeline { background: #e6e0d4; color: var(--ink); padding: 94px 0 105px; }
+    .timeline .section-head { margin-bottom: 55px; }
+    .timeline .section-head p { color: #5e6258; }
+    .events { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #9e9c8e; }
+    .event { padding: 22px 20px 0 0; position: relative; }
+    .event:before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--rust); }
+    .year { font: 25px var(--serif); }
+    .event p { color: #545950; font-size: 13px; line-height: 1.6; margin-top: 10px; }
+    .visit { padding: 90px 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .visit p { color: var(--muted); max-width: 490px; line-height: 1.65; }
+    .visit-box { padding: 27px; border: 1px solid var(--line); color: #d4d0c5; font-size: 14px; line-height: 1.7; }
+    .visit-box strong { color: var(--paper); display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #aaa99f; font-size: 11px; letter-spacing: .05em; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 34px, 550px); }
+      .nav { min-height: 72px; }
+      .links { gap: 13px; }
+      .links a { font-size: 11px; }
+      .links a:nth-child(3) { display: none; }
+      .hero { min-height: 700px; padding-bottom: 90px; }
+      .hero:before { width: 100vw; height: 100vw; right: -45vw; top: 12%; }
+      .hero:after { right: -4%; top: 37%; }
+      .note { left: 17px; right: auto; bottom: 28px; }
+      .intro-grid, .visit { grid-template-columns: 1fr; gap: 26px; }
+      .intro, .topics, .timeline, .visit { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 18px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 260px; }
+      .events { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+      .footer-row { display: block; line-height: 1.8; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Krig og Historisk museum, hjem">
+        <span class="mark">K</span><span>Krig og<br>Historisk museum</span>
+      </a>
+      <nav class="links" aria-label="Hovedmeny">
+        <a href="#historien">Museet</a>
+        <a href="#utstillinger">Utstillinger</a>
+        <a href="#tidslinje">Tidslinje</a>
+        <a href="#besok">Besøk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Krig og Historisk museum</div>
+        <h1>Historien<br>setter spor.</h1>
+        <p>Fortellinger om krig, konflikt og menneskene som levde gjennom verdenshistoriens store vendepunkter.</p>
+        <a class="button" href="#utstillinger">Utforsk historien <b>↘</b></a>
+      </div>
+      <div class="note">MINNER · MENNESKER · HISTORIE</div>
+    </section>
+
+    <section class="intro" id="historien">
+      <div class="wrap intro-grid">
+        <h2>Fortiden angår oss alle.</h2>
+        <div class="intro-copy">
+          <p>Krig former samfunn, grenser og liv. Museet utforsker verdenshistorien gjennom menneskenes erfaringer — fra konfliktene som endret land, til hverdagslivet bak frontlinjene.</p>
+          <p>Se nærmere på historiske hendelser, gjenstander og personlige fortellinger. Lær, still spørsmål og oppdag forbindelsene mellom fortid og nåtid.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics" id="utstillinger">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Utforsk utstillingene</h2>
+          <p>Tre innganger til en historie som strekker seg over kontinenter og generasjoner.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-num">01 / Konflikt</span>
+            <div><h3>Verdenskrigene</h3><p>Hvordan to globale kriger forandret mennesker, nasjoner og verdensordenen.</p></div>
+          </article>
+          <article class="card">
+            <span class="card-num">02 / Mennesker</span>
+            <div><h3>Livet i krigstid</h3><p>Hverdagsliv, motstand, flukt og fellesskap fortalt gjennom personlige erfaringer.</p></div>
+          </article>
+          <article class="card">
+            <span class="card-num">03 / Verden</span>
+            <div><h3>Historiske vendepunkt</h3><p>Fra imperier og revolusjoner til frigjøring, fredsarbeid og en verden i endring.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="tidslinje">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">En verden i endring</h2>
+          <p>En kort tidslinje over noen av de store globale vendepunktene.</p>
+        </div>
+        <div class="events">
+          <article class="event"><span class="year">1914</span><p>Første verdenskrig bryter ut og trekker stormakter inn i en global konflikt.</p></article>
+          <article class="event"><span class="year">1939</span><p>Andre verdenskrig begynner i Europa og blir historiens mest omfattende krig.</p></article>
+          <article class="event"><span class="year">1945</span><p>Krigen tar slutt. En ny internasjonal orden og FN blir etablert.</p></article>
+          <article class="event"><span class="year">1945 →</span><p>Avkolonisering, den kalde krigen og nye konflikter former etterkrigstiden.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="besok">
+      <div>
+        <div class="eyebrow">Planlegg besøket</div>
+        <h2 class="section-title">Historien venter.</h2>
+        <p>Kom tett på fortellingene og utforsk historien i ditt eget tempo. Praktisk besøksinformasjon legges til når museets adresse og åpningstider er klare.</p>
+      </div>
+      <div class="visit-box"><strong>Besøksinformasjon</strong>Adresse, åpningstider, billettpriser og kontaktinformasjon kan fylles inn her.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row"><span>© Krig og Historisk museum</span><span>Historien setter spor.</span></div>
+  </footer>
+</body>
+</html>
