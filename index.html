@@ -30,6 +30,13 @@
     .links { display: flex; gap: clamp(18px, 3vw, 38px); align-items: center; }
     .links a { text-decoration: none; color: #e5e0d5; font-size: 13px; }
     .links a:hover { color: white; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--paper); padding: 10px 12px; font: inherit; cursor: pointer; }
+    .search-row { display: flex; justify-content: flex-end; margin: -20px 0 24px; }
+    .search-row input { width: min(100%, 320px); padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: #202a25; color: var(--paper); font: inherit; }
+    .search-row input::placeholder { color: #c1c0b6; }
+    .search-row input:focus-visible, .menu-toggle:focus-visible, .back-to-top:focus-visible { outline: 2px solid #d2bd98; outline-offset: 3px; }
+    .search-status { min-height: 1.5em; margin: -14px 0 18px; color: var(--muted); font-size: 13px; }
+    .card[hidden] { display: none; }
     .hero { min-height: 740px; display: flex; align-items: end; padding: 180px 0 92px; overflow: hidden; position: relative; background: radial-gradient(ellipse at 75% 43%, rgba(173,132,85,.31), transparent 29%), linear-gradient(112deg, #1c2822 5%, #313b30 54%, #705c45 100%); }
     .hero:before { content: ""; position: absolute; width: 58vw; height: 58vw; right: -7vw; top: 10%; border: 1px solid rgba(244,240,231,.12); border-radius: 50%; box-shadow: 0 0 0 48px rgba(244,240,231,.025), 0 0 0 96px rgba(244,240,231,.02); }
     .hero:after { content: "1939 — 1945"; position: absolute; right: 10%; top: 38%; color: rgba(244,240,231,.23); font-family: var(--serif); font-size: clamp(24px, 4vw, 52px); letter-spacing: .1em; transform: rotate(-90deg); }
@@ -70,12 +77,16 @@
     .visit-box strong { color: var(--paper); display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
     footer { border-top: 1px solid var(--line); padding: 28px 0; color: #aaa99f; font-size: 11px; letter-spacing: .05em; }
     .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    .back-to-top { position: fixed; z-index: 3; right: 22px; bottom: 22px; display: none; padding: 12px 15px; border: 0; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,.22); }
+    .back-to-top.is-visible { display: block; }
     @media (max-width: 720px) {
       .wrap { width: min(100% - 34px, 550px); }
       .nav { min-height: 72px; }
-      .links { gap: 13px; }
-      .links a { font-size: 11px; }
-      .links a:nth-child(3) { display: none; }
+      .nav { position: relative; }
+      .menu-toggle { display: block; }
+      .links { display: none; position: absolute; top: calc(100% - 1px); right: 0; min-width: 190px; padding: 10px 16px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); background: var(--ink); }
+      .links.is-open { display: flex; }
+      .links a { padding: 12px 0; font-size: 13px; }
       .hero { min-height: 700px; padding-bottom: 90px; }
       .hero:before { width: 100vw; height: 100vw; right: -45vw; top: 12%; }
       .hero:after { right: -4%; top: 37%; }
@@ -97,7 +108,8 @@
       <a class="brand" href="#top" aria-label="Krig og Historisk museum, hjem">
         <span class="mark">K</span><span>Krig og<br>Historisk museum</span>
       </a>
-      <nav class="links" aria-label="Hovedmeny">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hovedmeny">Meny</button>
+      <nav class="links" id="hovedmeny" aria-label="Hovedmeny">
         <a href="#historien">Museet</a>
         <a href="#utstillinger">Utstillinger</a>
         <a href="#tidslinje">Tidslinje</a>
@@ -133,6 +145,10 @@
           <h2 class="section-title">Utforsk utstillingene</h2>
           <p>Tre innganger til en historie som strekker seg over kontinenter og generasjoner.</p>
         </div>
+        <div class="search-row">
+          <input id="utstillings-sok" type="search" placeholder="Søk i utstillingene" aria-label="Søk i utstillingene">
+        </div>
+        <p class="search-status" id="soke-status" aria-live="polite"></p>
         <div class="cards">
           <article class="card">
             <span class="card-num">01 / Konflikt</span>
@@ -176,7 +192,52 @@
   </main>
 
   <footer>
-    <div class="wrap footer-row"><span>© Krig og Historisk museum</span><span>Historien setter spor.</span></div>
+    <div class="wrap footer-row"><span>© <span id="copyright-year"></span> Krig og Historisk museum</span><span>Historien setter spor.</span></div>
   </footer>
+  <button class="back-to-top" type="button" aria-label="Til toppen">↑ Til toppen</button>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#hovedmeny');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menu.classList.toggle('is-open', !isOpen);
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const searchInput = document.querySelector('#utstillings-sok');
+    const cards = [...document.querySelectorAll('.card')];
+    const searchStatus = document.querySelector('#soke-status');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase('no');
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matches = card.textContent.toLocaleLowerCase('no').includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      searchStatus.textContent = query
+        ? `${visibleCount} ${visibleCount === 1 ? 'utstilling funnet' : 'utstillinger funnet'}`
+        : '';
+    });
+
+    document.querySelector('#copyright-year').textContent = new Date().getFullYear();
+
+    const backToTop = document.querySelector('.back-to-top');
+    const updateBackToTop = () => backToTop.classList.toggle('is-visible', window.scrollY > 500);
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
 </body>
 </html>
