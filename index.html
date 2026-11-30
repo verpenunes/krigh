@@ -53,6 +53,15 @@
     .intro h2, .section-title { font: 400 clamp(38px, 5vw, 62px)/1.05 var(--serif); margin: 0; letter-spacing: -.035em; }
     .intro-copy { max-width: 600px; font: 19px/1.7 var(--serif); color: #4f554a; }
     .intro-copy p:first-child { margin-top: 0; }
+    .flag-menu { grid-column: 1 / -1; margin-top: 26px; padding-top: 28px; border-top: 1px solid rgba(23,33,29,.18); overflow: hidden; }
+    .flag-menu h3 { margin: 0 0 18px; color: #62675b; font: 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .flag-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .flag-button { min-height: 72px; display: flex; align-items: center; gap: 13px; padding: 12px 14px; border: 1px solid rgba(23,33,29,.17); background: rgba(255,255,255,.28); color: var(--ink); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; transform: translateY(var(--parallax-y, 0px)); }
+    .flag-button:hover, .flag-button[aria-pressed="true"] { border-color: #899071; background: rgba(137,144,113,.2); }
+    .flag-button:focus-visible { outline: 2px solid #58604b; outline-offset: 3px; }
+    .flag-emoji { font-size: 29px; line-height: 1; }
+    .flag-name { font: 15px var(--serif); }
+    .flag-detail { min-height: 3.2em; margin: 18px 0 0; color: #4f554a; font: 16px/1.55 var(--serif); }
     .topics { padding: 100px 0 110px; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 44px; }
     .section-head p { color: var(--muted); max-width: 300px; line-height: 1.55; margin: 0; font-size: 14px; }
@@ -92,6 +101,8 @@
       .hero:after { right: -4%; top: 37%; }
       .note { left: 17px; right: auto; bottom: 28px; }
       .intro-grid, .visit { grid-template-columns: 1fr; gap: 26px; }
+      .flag-menu { margin-top: 8px; }
+      .flag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .intro, .topics, .timeline, .visit { padding: 68px 0; }
       .section-head { display: block; }
       .section-head p { margin-top: 18px; }
@@ -135,6 +146,20 @@
         <div class="intro-copy">
           <p>Krig former samfunn, grenser og liv. Museet utforsker verdenshistorien gjennom menneskenes erfaringer — fra konfliktene som endret land, til hverdagslivet bak frontlinjene.</p>
           <p>Se nærmere på historiske hendelser, gjenstander og personlige fortellinger. Lær, still spørsmål og oppdag forbindelsene mellom fortid og nåtid.</p>
+        </div>
+        <div class="flag-menu" aria-labelledby="flag-menu-title">
+          <h3 id="flag-menu-title">Velg et land · Andre verdenskrig</h3>
+          <div class="flag-grid">
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Norge ble invadert i april 1940 og var okkupert fram til mai 1945."><span class="flag-emoji" aria-hidden="true">🇳🇴</span><span class="flag-name">Norge</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Storbritannia erklærte krig mot Tyskland i september 1939 og fortsatte motstanden gjennom hele krigen."><span class="flag-emoji" aria-hidden="true">🇬🇧</span><span class="flag-name">Storbritannia</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Frankrike ble invadert i 1940 og frigjort av de allierte og franske styrker i 1944."><span class="flag-emoji" aria-hidden="true">🇫🇷</span><span class="flag-name">Frankrike</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Tysklands invasjon av Polen 1. september 1939 utløste krigserklæringer fra Storbritannia og Frankrike."><span class="flag-emoji" aria-hidden="true">🇩🇪</span><span class="flag-name">Tyskland</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Polen ble angrepet av Tyskland i 1939 og deretter invadert av Sovjetunionen fra øst."><span class="flag-emoji" aria-hidden="true">🇵🇱</span><span class="flag-name">Polen</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="USA gikk inn i krigen i desember 1941 etter angrepet på Pearl Harbor."><span class="flag-emoji" aria-hidden="true">🇺🇸</span><span class="flag-name">USA</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Japan angrep Pearl Harbor i desember 1941. Krigen i Stillehavet tok slutt i 1945."><span class="flag-emoji" aria-hidden="true">🇯🇵</span><span class="flag-name">Japan</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-info="Italia gikk inn i krigen på Tysklands side i 1940. I 1943 skiftet landet side etter våpenhvile med de allierte."><span class="flag-emoji" aria-hidden="true">🇮🇹</span><span class="flag-name">Italia</span></button>
+          </div>
+          <p class="flag-detail" aria-live="polite">Velg et flagg for å lese kort om landets rolle i krigen.</p>
         </div>
       </div>
     </section>

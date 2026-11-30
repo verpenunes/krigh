@@ -40,3 +40,27 @@ const updateBackToTop = () => backToTop.classList.toggle('is-visible', window.sc
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 updateBackToTop();
 backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const flagButtons = [...document.querySelectorAll('.flag-button')];
+const flagDetail = document.querySelector('.flag-detail');
+
+flagButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    flagButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    flagDetail.textContent = `${button.querySelector('.flag-name').textContent}: ${button.dataset.info}`;
+  });
+});
+
+const flagMenu = document.querySelector('.flag-menu');
+const updateFlagParallax = () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const distance = Math.max(-12, Math.min(12, (flagMenu.getBoundingClientRect().top - window.innerHeight / 2) * -0.025));
+  flagButtons.forEach((button, index) => {
+    const direction = index % 2 === 0 ? 1 : -1;
+    button.style.setProperty('--parallax-y', `${(distance * direction).toFixed(1)}px`);
+  });
+};
+
+window.addEventListener('scroll', updateFlagParallax, { passive: true });
+window.addEventListener('resize', updateFlagParallax);
+updateFlagParallax();
