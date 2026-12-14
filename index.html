@@ -62,6 +62,8 @@
     .flag-emoji { font-size: 29px; line-height: 1; }
     .flag-name { font: 15px var(--serif); }
     .flag-detail { min-height: 3.2em; margin: 18px 0 0; color: #4f554a; font: 16px/1.55 var(--serif); }
+    .flag-source { margin: 12px 0 0; color: #74776d; font: 12px/1.5 var(--sans); }
+    .flag-source a { color: inherit; text-underline-offset: 3px; }
     .topics { padding: 100px 0 110px; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 44px; }
     .section-head p { color: var(--muted); max-width: 300px; line-height: 1.55; margin: 0; font-size: 14px; }
@@ -151,16 +153,17 @@
         <div class="flag-menu" aria-labelledby="flag-menu-title">
           <h3 id="flag-menu-title">Velg et land · Andre verdenskrig</h3>
           <div class="flag-grid">
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Norge ble invadert i april 1940 og var okkupert fram til mai 1945."><span class="flag-emoji" aria-hidden="true">🇳🇴</span><span class="flag-name">Norge</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Storbritannia erklærte krig mot Tyskland i september 1939 og fortsatte motstanden gjennom hele krigen."><span class="flag-emoji" aria-hidden="true">🇬🇧</span><span class="flag-name">Storbritannia</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Frankrike ble invadert i 1940 og frigjort av de allierte og franske styrker i 1944."><span class="flag-emoji" aria-hidden="true">🇫🇷</span><span class="flag-name">Frankrike</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Tysklands invasjon av Polen 1. september 1939 utløste krigserklæringer fra Storbritannia og Frankrike."><span class="flag-emoji" aria-hidden="true">🇩🇪</span><span class="flag-name">Tyskland</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Polen ble angrepet av Tyskland i 1939 og deretter invadert av Sovjetunionen fra øst."><span class="flag-emoji" aria-hidden="true">🇵🇱</span><span class="flag-name">Polen</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="USA gikk inn i krigen i desember 1941 etter angrepet på Pearl Harbor."><span class="flag-emoji" aria-hidden="true">🇺🇸</span><span class="flag-name">USA</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Japan angrep Pearl Harbor i desember 1941. Krigen i Stillehavet tok slutt i 1945."><span class="flag-emoji" aria-hidden="true">🇯🇵</span><span class="flag-name">Japan</span></button>
-            <button class="flag-button" type="button" aria-pressed="false" data-info="Italia gikk inn i krigen på Tysklands side i 1940. I 1943 skiftet landet side etter våpenhvile med de allierte."><span class="flag-emoji" aria-hidden="true">🇮🇹</span><span class="flag-name">Italia</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="NO" data-info="Norge ble invadert i april 1940 og var okkupert fram til mai 1945."><span class="flag-emoji" aria-hidden="true">🇳🇴</span><span class="flag-name">Norge</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="GB" data-info="Storbritannia erklærte krig mot Tyskland i september 1939 og fortsatte motstanden gjennom hele krigen."><span class="flag-emoji" aria-hidden="true">🇬🇧</span><span class="flag-name">Storbritannia</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="FR" data-info="Frankrike ble invadert i 1940 og frigjort av de allierte og franske styrker i 1944."><span class="flag-emoji" aria-hidden="true">🇫🇷</span><span class="flag-name">Frankrike</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="DE" data-info="Tysklands invasjon av Polen 1. september 1939 utløste krigserklæringer fra Storbritannia og Frankrike."><span class="flag-emoji" aria-hidden="true">🇩🇪</span><span class="flag-name">Tyskland</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="PL" data-info="Polen ble angrepet av Tyskland i 1939 og deretter invadert av Sovjetunionen fra øst."><span class="flag-emoji" aria-hidden="true">🇵🇱</span><span class="flag-name">Polen</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="US" data-info="USA gikk inn i krigen i desember 1941 etter angrepet på Pearl Harbor."><span class="flag-emoji" aria-hidden="true">🇺🇸</span><span class="flag-name">USA</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="JP" data-info="Japan angrep Pearl Harbor i desember 1941. Krigen i Stillehavet tok slutt i 1945."><span class="flag-emoji" aria-hidden="true">🇯🇵</span><span class="flag-name">Japan</span></button>
+            <button class="flag-button" type="button" aria-pressed="false" data-country-code="IT" data-info="Italia gikk inn i krigen på Tysklands side i 1940. I 1943 skiftet landet side etter våpenhvile med de allierte."><span class="flag-emoji" aria-hidden="true">🇮🇹</span><span class="flag-name">Italia</span></button>
           </div>
           <p class="flag-detail" aria-live="polite">Velg et flagg for å lese kort om landets rolle i krigen.</p>
+          <p class="flag-source">Landsinformasjon fra <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">countries.dev</a>.</p>
         </div>
       </div>
     </section>
